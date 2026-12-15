@@ -2,10 +2,10 @@ export const inquiryFormUrl = 'https://form.jotform.com/262371277777065';
 
 const sessionKey = 'allegiant_inquiry_campaign';
 const campaignFields = {
-  utm_source: 'utmSource',
-  utm_medium: 'utmMedium',
-  utm_campaign: 'utmCampaign',
-  utm_content: 'utmContent'
+  utm_source: 'campaignSource',
+  utm_medium: 'campaignMedium',
+  utm_campaign: 'campaignName',
+  utm_content: 'campaignPost'
 };
 
 function campaignFromUrl(search) {

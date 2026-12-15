@@ -1,4 +1,4 @@
-import { inquiryFormUrl, inquiryLinkKey, prefillInquiryCampaignLinks } from './inquiry-attribution.js';
+import { inquiryFormUrl, inquiryLinkKey, prefillInquiryCampaignLinks } from './inquiry-attribution.js?v=20261215-prefill';
 
 const menuButton = document.querySelector('[data-menu-button]');
 const navigation = document.querySelector('[data-nav]');
