@@ -1,3 +1,5 @@
+import { inquiryFormUrl, inquiryLinkKey, prefillInquiryCampaignLinks } from './inquiry-attribution.js';
+
 const menuButton = document.querySelector('[data-menu-button]');
 const navigation = document.querySelector('[data-nav]');
 
@@ -36,11 +38,11 @@ document.querySelectorAll('[data-year]').forEach((node) => {
   node.textContent = new Date().getFullYear();
 });
 
-const taxCatchUpIntakeUrl = 'https://form.jotform.com/262371277777065';
+const taxCatchUpIntakeUrl = inquiryFormUrl;
 
 const formEvents = new Map([
   ['https://form.jotform.com/262813581514053', { eventName: 'client_form_open', formType: 'combined_tax_organizer' }],
-  ['https://form.jotform.com/262371277777065', { eventName: 'lead_form_open', service: 'general' }],
+  [inquiryFormUrl, { eventName: 'lead_form_open', service: 'general' }],
   ['https://form.jotform.com/262352465883061', { eventName: 'document_upload_open', formType: 'tax_document_upload' }],
   ['https://form.jotform.com/262371528064053', { eventName: 'lead_form_open', service: 'michigan_llc_setup' }],
 ]);
@@ -77,7 +79,7 @@ document.addEventListener('click', (event) => {
   if (!link) return;
 
   const href = link.href;
-  const formEvent = formEvents.get(href);
+  const formEvent = formEvents.get(inquiryLinkKey(link));
 
   if (link.dataset.checkupPlacement) {
     sendAnalyticsEvent('business_checkup_open', {
@@ -259,3 +261,5 @@ if (taxSupportSection && !document.getElementById('michigan-city-tax')) {
 
   taxSupportSection.insertAdjacentElement('afterend', cityTaxSection);
 }
+
+prefillInquiryCampaignLinks();

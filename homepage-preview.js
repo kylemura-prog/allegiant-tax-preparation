@@ -1,3 +1,5 @@
+import { inquiryFormUrl, inquiryLinkKey, prefillInquiryCampaignLinks } from './inquiry-attribution.js';
+
 document.documentElement.classList.add('js');
 
 const menuButton = document.querySelector('[data-menu-button]');
@@ -161,7 +163,7 @@ if (reducedMotion || !('IntersectionObserver' in window)) {
 }
 
 const formEvents = new Map([
-  ['https://form.jotform.com/262371277777065', { eventName: 'lead_form_open', service: 'general' }],
+  [inquiryFormUrl, { eventName: 'lead_form_open', service: 'general' }],
 ]);
 
 const servicePageEvents = new Map([
@@ -219,7 +221,7 @@ document.addEventListener('click', (event) => {
     return;
   }
 
-  const formEvent = formEvents.get(link.href);
+  const formEvent = formEvents.get(inquiryLinkKey(link));
   if (formEvent) {
     sendAnalyticsEvent(formEvent.eventName, {
       service: formEvent.service === 'general'
@@ -264,3 +266,5 @@ document.addEventListener('click', (event) => {
     sendAnalyticsEvent('contact_click', { contact_method: 'email', link_placement: getLinkPlacement(link) });
   }
 });
+
+prefillInquiryCampaignLinks();
