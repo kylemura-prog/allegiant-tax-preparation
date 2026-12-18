@@ -1,4 +1,4 @@
-import { inquiryFormUrl, inquiryLinkKey, prefillInquiryCampaignLinks } from './inquiry-attribution.js?v=20261215-prefill';
+import { inquiryFormUrl, inquiryLinkKey, prefillInquiryCampaignLinks } from './inquiry-attribution.js?v=20261218-services';
 
 document.documentElement.classList.add('js');
 
@@ -175,6 +175,10 @@ const servicePageEvents = new Map([
   ['/payroll-services-muskegon.html', 'payroll'],
   ['/michigan-llc-filing-tax-setup.html', 'michigan_llc_setup'],
   ['/michigan-estimated-tax-payments.html', 'estimated_tax_guide'],
+  ['/michigan-sales-tax-help.html', 'sales_tax'],
+  ['/michigan-city-income-tax-help.html', 'city_tax'],
+  ['/catch-up-bookkeeping-muskegon.html', 'bookkeeping_cleanup'],
+  ['/small-business-bookkeeping-checklist-muskegon.html', 'bookkeeping_checklist'],
   ['/business-checkup.html', 'business_checkup']
 ]);
 
@@ -182,6 +186,8 @@ const getLinkPlacement = (link) => {
   if (link.closest('.mobile-action-bar')) return 'mobile_action_bar';
   if (link.closest('.main-nav')) return 'header_navigation';
   if (link.closest('.preseason-banner')) return 'filing_season_banner';
+  if (link.closest('.service-starts')) return 'homepage_starting_prices';
+  if (link.closest('.service-finder')) return 'homepage_service_directory';
   if (link.closest('.hero-actions')) return 'homepage_hero';
   if (link.closest('.about-section')) return 'homepage_about';
   if (link.closest('.reviews-showcase')) return 'homepage_reviews';
@@ -225,7 +231,7 @@ document.addEventListener('click', (event) => {
   if (formEvent) {
     sendAnalyticsEvent(formEvent.eventName, {
       service: formEvent.service === 'general'
-        ? inferGeneralLeadService(link.textContent.trim())
+        ? (link.dataset.inquiryService || inferGeneralLeadService(link.textContent.trim()))
         : formEvent.service,
       link_placement: getLinkPlacement(link),
       link_text: link.textContent.trim()
@@ -261,9 +267,9 @@ document.addEventListener('click', (event) => {
   }
 
   if (link.href.startsWith('sms:')) {
-    sendAnalyticsEvent('contact_click', { contact_method: 'text', link_placement: getLinkPlacement(link) });
+    sendAnalyticsEvent('contact_click', { service: link.dataset.inquiryService || 'general', contact_method: 'text', link_placement: getLinkPlacement(link) });
   } else if (link.href.startsWith('mailto:')) {
-    sendAnalyticsEvent('contact_click', { contact_method: 'email', link_placement: getLinkPlacement(link) });
+    sendAnalyticsEvent('contact_click', { service: link.dataset.inquiryService || 'general', contact_method: 'email', link_placement: getLinkPlacement(link) });
   }
 });
 

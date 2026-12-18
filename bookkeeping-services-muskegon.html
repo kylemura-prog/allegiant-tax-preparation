@@ -73,10 +73,10 @@
       }
     }
   </script>
-  <script type="module" crossorigin src="/assets/bookkeepingServices-DTvi9tDr.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <script type="module" src="/script.js?v=20261218-services"></script>
   <link rel="stylesheet" crossorigin href="/assets/businessCheckup-2M5qLxSv.css">
   <link rel="stylesheet" href="/assets/servicePages.css">
+  <link rel="stylesheet" href="service-paths.css?v=20261218-services">
 </head>
 <body class="bookkeeping-body service-page service-page-bookkeeping">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -106,7 +106,7 @@
         <a href="payroll-services-muskegon.html">Payroll</a>
         <a href="tax-notice-help-michigan.html">Tax notices</a>
         <a class="nav-checkup-link" href="business-checkup.html" data-checkup-placement="bookkeeping_navigation" aria-label="Free small-business books and payroll checkup">Free checkup</a>
-        <a class="button button-small" href="https://form.jotform.com/262371277777065" target="_blank" rel="noopener">Request a quote</a>
+        <a class="button button-small" href="https://form.jotform.com/262371277777065" data-inquiry-service="bookkeeping" target="_blank" rel="noopener">Request a quote</a>
       </nav>
     </div>
   </header>
@@ -119,11 +119,12 @@
         <div class="hero-copy">
           <p class="eyebrow"><span></span> North Muskegon • West Michigan • Remote nationwide</p>
           <h1>Bookkeeping services for <em>Muskegon &amp; West Michigan.</em></h1>
-          <p class="hero-lead">Keep business income, expenses, and accounts organized throughout the year—with one-on-one support, useful monthly reporting, and fewer tax-time surprises.</p>
+          <p class="hero-lead">Kyle matches your bank and card activity to your books, sorts income and expenses, and shows you what changed each month. Behind on the books? Start with a cleanup quote.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="https://form.jotform.com/262371277777065" target="_blank" rel="noopener">Request a bookkeeping quote <span aria-hidden="true">→</span></a>
+            <a class="button button-primary" href="https://form.jotform.com/262371277777065" data-inquiry-service="bookkeeping" target="_blank" rel="noopener">Request a bookkeeping quote <span aria-hidden="true">→</span></a>
             <a class="button button-ghost" href="business-checkup.html" data-checkup-placement="bookkeeping_hero">Take the free checkup</a>
           </div>
+          <div class="guide-jump"><a href="#sample-report">See a sample monthly report ↓</a><a href="#quick-question">Ask a quick question</a></div>
           <ul class="trust-list" aria-label="Bookkeeping service benefits">
             <li><span aria-hidden="true">✓</span> Work directly with Kyle</li>
             <li><span aria-hidden="true">✓</span> Cleanup and monthly options</li>
@@ -153,6 +154,62 @@
           <span>Service businesses</span><span>Contractors</span><span>Salons</span><span>Trucking and delivery</span><span>Restaurants and retail</span><span>Small employers</span>
         </div>
       </div>
+    </section>
+
+    <section class="service-guide" id="sample-report" aria-labelledby="sample-title">
+      <div class="wrap guide-layout">
+        <div>
+          <p class="guide-kicker">A month in the books</p>
+          <h2 id="sample-title">Where did the money go?</h2>
+          <p>Everpine Cleaning earned $800 more profit in November. Customers paid $1,100 more than in October, while the company spent an extra $300 on direct costs and overhead.</p>
+          <p>Here’s how Kyle might explain the month. This fictional example shows one possible report. Your quote confirms what’s included.</p>
+          <details>
+            <summary>Why did cash rise by only $2,350?</summary>
+            <p>Everpine started with $8,200. Add $6,900 of profit, then subtract $3,300 in owner draws and $1,250 in loan principal payments. That leaves $10,550 in the bank. In this example, those two withdrawals explain the gap between profit and cash growth.</p>
+          </details>
+          <details>
+            <summary>Cleaning crews · Which visits are unpaid?</summary>
+            <p>Three rental turnovers at $120 each total $360. Matching two $120 deposits to the invoices leaves one $120 visit open. Check the payment history before following up. A separate $35 add-on still needs an invoice.</p>
+          </details>
+          <details>
+            <summary>Contractors · What did this job earn?</summary>
+            <p>On an $800 hauling job, $230 in disposal fees and $40 in supplies leave $530 before labor and overhead. When a $100 receipt covers two jobs, record the $40 here and the other $60 against the second job.</p>
+          </details>
+        </div>
+        <div class="sample-sheet">
+          <div class="sample-head">
+            <p>Everpine Cleaning Co. · Sample</p>
+            <h3>Monthly profit &amp; loss</h3>
+            <p>Cash basis · November 2026</p>
+          </div>
+          <table aria-label="Illustrative monthly profit and loss in dollars">
+            <thead><tr><th scope="col">Activity</th><th scope="col">Oct</th><th scope="col">Nov</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Revenue</th><td>$10,500</td><td>$11,600</td></tr>
+              <tr><th scope="row">Direct costs</th><td>$2,880</td><td>$3,170</td></tr>
+              <tr class="subtotal"><th scope="row">Gross profit</th><td>$7,620</td><td>$8,430</td></tr>
+              <tr><th scope="row">Overhead</th><td>$1,520</td><td>$1,530</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">Net profit</th><td>$6,100</td><td>$6,900</td></tr></tfoot>
+          </table>
+          <p class="sample-result">+$800 <span>in monthly profit</span></p>
+        </div>
+      </div>
+      <div class="wrap guide-related">
+        <a href="catch-up-bookkeeping-muskegon.html">Get caught up</a>
+        <a href="#business-essentials">Compare bookkeeping with payroll</a>
+        <a href="tax-preparation-north-muskegon.html#self-employed">Prepare for tax time</a>
+      </div>
+      <aside class="wrap guide-contact" id="quick-question" aria-label="Ask a quick question">
+        <div>
+          <h3>Just have a bookkeeping question?</h3>
+          <p>Tell Kyle what your business does and the last month your books were up to date. Add your name and the best time to reach you. Keep private records, account numbers and IDs out of email and text.</p>
+        </div>
+        <div class="guide-options">
+          <a class="button button-primary" data-inquiry-service="bookkeeping" href="mailto:allegianttaxprep@gmail.com?subject=Question%20about%20bookkeeping&amp;body=Hi%20Kyle%2C%0D%0A%0D%0AMy%20business%20does%20___.%20My%20books%20are%20current%20through%20___.%0D%0AMy%20question%20is%20___.%0D%0AA%20good%20time%20to%20reach%20me%20is%20___.%0D%0A%0D%0AThanks%2C%0D%0A___">Email Kyle</a>
+          <a data-inquiry-service="bookkeeping" href="sms:+16165415158">Text (616) 541-5158</a>
+        </div>
+      </aside>
     </section>
 
     <section class="section section-light" aria-labelledby="bookkeeping-support-title">
@@ -208,7 +265,7 @@
           <p class="eyebrow dark"><span></span> Know your numbers before tax season</p>
           <h2 id="bookkeeping-outcomes-title">Bookkeeping should give you a clearer picture—not another pile of paperwork.</h2>
           <p>Clean records help you understand what the business earned, what it spent, and what still needs attention. They also make tax preparation far less chaotic.</p>
-          <a class="button button-dark" href="https://form.jotform.com/262371277777065" target="_blank" rel="noopener">Tell Kyle about your books</a>
+          <a class="button button-dark" href="https://form.jotform.com/262371277777065" data-inquiry-service="bookkeeping" target="_blank" rel="noopener">Tell Kyle about your books</a>
         </div>
 
         <div class="bookkeeping-outcome-list">
@@ -255,10 +312,10 @@
               <li>Profit and Loss reports and Balance Sheets</li>
               <li>Tax-time summaries and coordination</li>
             </ul>
-            <a class="button button-primary" href="https://form.jotform.com/262371277777065" target="_blank" rel="noopener">Request a bookkeeping quote <span aria-hidden="true">→</span></a>
+            <a class="button button-primary" href="https://form.jotform.com/262371277777065" data-inquiry-service="bookkeeping" target="_blank" rel="noopener">Request a bookkeeping quote <span aria-hidden="true">→</span></a>
           </article>
 
-          <article class="bookkeeping-plan-card bookkeeping-plan-card-bundle">
+          <article id="business-essentials" class="bookkeeping-plan-card bookkeeping-plan-card-bundle">
             <div>
               <span class="bookkeeping-plan-label">Bookkeeping + payroll</span>
               <h3>Coordinate both monthly systems through one point of contact.</h3>
@@ -270,7 +327,7 @@
               <li>Three-month initial commitment</li>
               <li>One combined agreement and workflow</li>
             </ul>
-            <a class="button button-ghost" href="https://form.jotform.com/262371277777065" target="_blank" rel="noopener">Request a bundle quote <span aria-hidden="true">→</span></a>
+            <a class="button button-ghost" href="https://form.jotform.com/262371277777065" data-inquiry-service="bookkeeping_payroll" target="_blank" rel="noopener">Request a bundle quote <span aria-hidden="true">→</span></a>
           </article>
         </div>
 
@@ -307,7 +364,7 @@
           <blockquote>“He’s so organized and knowledgeable and very caring about doing the best for his clients!”</blockquote>
           <p class="bookkeeping-review-source">— Laura O., public Facebook recommendation. Individual experiences vary.</p>
           <div class="bookkeeping-owner-actions">
-            <a class="button button-primary" href="https://form.jotform.com/262371277777065" target="_blank" rel="noopener">Request a quote</a>
+            <a class="button button-primary" href="https://form.jotform.com/262371277777065" data-inquiry-service="bookkeeping" target="_blank" rel="noopener">Request a quote</a>
             <a class="text-link" href="https://www.facebook.com/AllegiantTaxPreparation/reviews" target="_blank" rel="noopener">Read client reviews <span aria-hidden="true">↗</span></a>
           </div>
         </div>
@@ -369,7 +426,7 @@
           <p>Complete the short bookkeeping request. Kyle will review where the books stand and explain the recommended scope, price, and next step before any work begins.</p>
         </div>
         <div class="cta-actions">
-          <a class="button button-primary" href="https://form.jotform.com/262371277777065" target="_blank" rel="noopener">Request a bookkeeping quote <span aria-hidden="true">→</span></a>
+          <a class="button button-primary" href="https://form.jotform.com/262371277777065" data-inquiry-service="bookkeeping" target="_blank" rel="noopener">Request a bookkeeping quote <span aria-hidden="true">→</span></a>
           <a href="mailto:allegianttaxprep@gmail.com">allegianttaxprep@gmail.com</a>
           <a href="sms:+16165415158">Text&nbsp;(616)&nbsp;541&#8209;5158</a>
           <span class="availability-note">Phone calls are available by appointment, generally after 3:30 PM on weekdays.</span>
@@ -399,7 +456,7 @@
         <h3>Connect</h3>
         <a href="sms:+16165415158">Text Kyle</a>
         <a href="mailto:allegianttaxprep@gmail.com">Email Allegiant</a>
-        <a href="https://form.jotform.com/262371277777065" target="_blank" rel="noopener">Request a bookkeeping quote</a>
+        <a href="https://form.jotform.com/262371277777065" data-inquiry-service="bookkeeping" target="_blank" rel="noopener">Request a bookkeeping quote</a>
         <a href="https://www.facebook.com/AllegiantTaxPreparation/" target="_blank" rel="noopener">Facebook</a>
         <a href="https://www.facebook.com/AllegiantTaxPreparation/reviews" target="_blank" rel="noopener">Read client reviews</a>
         <a href="https://g.page/r/CUECHvjMX15FEBM/review" target="_blank" rel="noopener" data-review-placement="bookkeeping_footer">Leave a Google review</a>

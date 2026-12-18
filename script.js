@@ -1,4 +1,4 @@
-import { inquiryFormUrl, inquiryLinkKey, prefillInquiryCampaignLinks } from './inquiry-attribution.js?v=20261215-prefill';
+import { inquiryFormUrl, inquiryLinkKey, prefillInquiryCampaignLinks } from './inquiry-attribution.js?v=20261218-services';
 
 const menuButton = document.querySelector('[data-menu-button]');
 const navigation = document.querySelector('[data-nav]');
@@ -30,7 +30,7 @@ if (menuButton && navigation) {
   });
 
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 860 && navigation.classList.contains('is-open')) closeMenu();
+    if (window.innerWidth > 1120 && navigation.classList.contains('is-open')) closeMenu();
   });
 }
 
@@ -100,7 +100,7 @@ document.addEventListener('click', (event) => {
 
     if (formEvent.service) {
       parameters.service = formEvent.service === 'general'
-        ? inferGeneralLeadService(link.textContent.trim())
+        ? (link.dataset.inquiryService || inferGeneralLeadService(link.textContent.trim()))
         : formEvent.service;
     }
 
@@ -118,11 +118,11 @@ document.addEventListener('click', (event) => {
   }
 
   if (href.startsWith('sms:')) {
-    sendAnalyticsEvent('contact_click', { contact_method: 'text' });
+    sendAnalyticsEvent('contact_click', { service: link.dataset.inquiryService || 'general', contact_method: 'text' });
   } else if (href.startsWith('mailto:')) {
-    sendAnalyticsEvent('contact_click', { contact_method: 'email' });
+    sendAnalyticsEvent('contact_click', { service: link.dataset.inquiryService || 'general', contact_method: 'email' });
   } else if (href.startsWith('tel:')) {
-    sendAnalyticsEvent('contact_click', { contact_method: 'phone' });
+    sendAnalyticsEvent('contact_click', { service: link.dataset.inquiryService || 'general', contact_method: 'phone' });
   }
 });
 
@@ -133,6 +133,7 @@ if (existingCatchUpSection) {
   const catchUpCta = existingCatchUpSection.querySelector('a.button.button-primary');
   if (catchUpCta) {
     catchUpCta.href = taxCatchUpIntakeUrl;
+    catchUpCta.dataset.inquiryService = 'tax_catch_up_review';
   }
 }
 
@@ -168,7 +169,7 @@ if (priorYearHelpTitle && !document.getElementById('tax-catch-up-review')) {
             <li>Major issues that should be addressed before preparation begins</li>
             <li>A written next-step plan and separate preparation quote</li>
           </ul>
-          <a class="button button-primary" href="${taxCatchUpIntakeUrl}" target="_blank" rel="noopener">Request the $125 review <span aria-hidden="true">→</span></a>
+          <a class="button button-primary" href="${taxCatchUpIntakeUrl}" data-inquiry-service="tax_catch_up_review" target="_blank" rel="noopener">Request the $125 review <span aria-hidden="true">→</span></a>
           <p class="bookkeeping-pricing-note">On Start Here, choose “Prior-year or catch-up filing” and mention the $125 review in your request.</p>
         </article>
 

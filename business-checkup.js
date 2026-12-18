@@ -1,3 +1,5 @@
+import { inquiryFormUrl, prefillInquiryCampaignLinks } from './inquiry-attribution.js?v=20261218-services';
+
 const app = document.querySelector('[data-checkup-app]');
 
 if (app) {
@@ -14,7 +16,13 @@ if (app) {
   let currentStep = 0;
   let hasStarted = false;
 
-  const generalRequestBase = 'https://form.jotform.com/262371277777065';
+  const inquiryServices = {
+    bookkeeping_monthly: 'bookkeeping',
+    bookkeeping_cleanup: 'bookkeeping',
+    payroll: 'payroll',
+    bookkeeping_payroll: 'bookkeeping_payroll',
+    tax_readiness: 'tax_review'
+  };
 
   const sendCheckupEvent = (eventName, parameters = {}) => {
     if (typeof window.gtag !== 'function') return;
@@ -24,8 +32,6 @@ if (app) {
       transport_type: 'beacon'
     });
   };
-
-  const buildQuickRequestUrl = () => generalRequestBase;
 
   const getSelectedAnswer = () => {
     const activeStep = steps[currentStep];
@@ -131,39 +137,35 @@ if (app) {
         reasons: [commonReasons[0], answerLabels[answers.payroll_status], 'Coordinating both systems can reduce duplicate work and make tax-time records more complete.'],
         actionTitle: 'Start with a short, no-obligation request.',
         actionCopy: 'Use Start Here to request bookkeeping and payroll help. Mention your checkup recommendation in your request.',
-        services: ['Bookkeeping interest', 'Payroll interest'],
         primaryService: 'bookkeeping_payroll',
-        detailButtons: []
+        detailButtons: [{ href: 'bookkeeping-services-muskegon.html#business-essentials', label: 'See the combined plan', service: 'bookkeeping_payroll_details' }]
       },
       payroll: {
         title: 'A payroll setup or process review',
         summary: 'Payroll is the most time-sensitive part of your current process. A focused review can identify the right setup, support, and next deadline before small issues become larger ones.',
         reasons: [answerLabels[answers.employee_status], answerLabels[answers.payroll_status], 'A defined payroll workflow can make employee records, wage reporting, and recurring filings easier to manage.'],
         actionTitle: 'Ask for a quick payroll follow-up.',
-        actionCopy: 'Choose payroll in Start Here and mention your checkup recommendation.',
-        services: ['Payroll interest'],
+        actionCopy: 'Tell Kyle about your pay schedule and mention your checkup recommendation.',
         primaryService: 'payroll',
-        detailButtons: []
+        detailButtons: [{ href: 'payroll-services-muskegon.html#payroll-start', label: 'Plan your first pay run', service: 'payroll_details' }]
       },
       cleanup: {
         title: 'Catch-up and cleanup bookkeeping',
         summary: 'The best first step is establishing complete, reconciled books for the period that is behind. Once the starting point is reliable, an ongoing process becomes much easier to maintain.',
         reasons: [commonReasons[0], commonReasons[1], 'A defined cleanup period helps separate the immediate project from any future monthly support.'],
         actionTitle: 'Request a quick cleanup follow-up.',
-        actionCopy: 'Choose bookkeeping in Start Here and describe the records that need catch-up or cleanup.',
-        services: ['Bookkeeping interest'],
+        actionCopy: 'Describe the records that need catch-up or cleanup.',
         primaryService: 'bookkeeping_cleanup',
-        detailButtons: []
+        detailButtons: [{ href: 'catch-up-bookkeeping-muskegon.html', label: 'Explore catch-up help', service: 'bookkeeping_cleanup_details' }]
       },
       monthly: {
         title: 'Ongoing monthly bookkeeping support',
         summary: 'Your records appear close enough to current that a consistent monthly process may provide more value than waiting for a large cleanup project to develop.',
         reasons: [commonReasons[0], commonReasons[1], 'Monthly reconciliation and review can reduce year-end surprises and keep tax information easier to prepare.'],
         actionTitle: 'Explore a monthly bookkeeping fit.',
-        actionCopy: 'Choose bookkeeping in Start Here and tell Kyle about the monthly support you need.',
-        services: ['Bookkeeping interest'],
+        actionCopy: 'Tell Kyle about the monthly support you need.',
         primaryService: 'bookkeeping_monthly',
-        detailButtons: []
+        detailButtons: [{ href: 'bookkeeping-services-muskegon.html#sample-report', label: 'See a sample monthly report', service: 'bookkeeping_monthly_details' }]
       },
       tax_ready: {
         title: 'A focused tax-readiness review',
@@ -171,9 +173,8 @@ if (app) {
         reasons: [commonReasons[0], commonReasons[1], answerLabels[answers.payroll_status]],
         actionTitle: 'Ask Kyle to review the next step.',
         actionCopy: 'Use Start Here to explain what you want checked and mention your tax-readiness recommendation.',
-        services: ['Bookkeeping interest'],
         primaryService: 'tax_readiness',
-        detailButtons: []
+        detailButtons: [{ href: 'tax-preparation-north-muskegon.html#filing-guide', label: 'See the filing checklist', service: 'tax_readiness_details' }]
       }
     };
 
@@ -199,7 +200,8 @@ if (app) {
     const buttons = app.querySelector('[data-result-buttons]');
     const quickRequest = document.createElement('a');
     quickRequest.className = 'button button-primary';
-    quickRequest.href = buildQuickRequestUrl();
+    quickRequest.href = inquiryFormUrl;
+    quickRequest.dataset.inquiryService = inquiryServices[recommendation.primaryService];
     quickRequest.target = '_blank';
     quickRequest.rel = 'noopener';
     quickRequest.dataset.checkupService = recommendation.primaryService;
@@ -209,14 +211,13 @@ if (app) {
       const link = document.createElement('a');
       link.className = 'button button-result-secondary';
       link.href = buttonData.href;
-      link.target = '_blank';
-      link.rel = 'noopener';
       link.dataset.checkupService = buttonData.service;
       link.textContent = buttonData.label;
       return link;
     });
 
     buttons.replaceChildren(quickRequest, ...detailLinks);
+    prefillInquiryCampaignLinks(buttons);
     form.hidden = true;
     app.querySelector('.checkup-progress').hidden = true;
     result.hidden = false;

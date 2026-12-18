@@ -38,10 +38,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Service","name":"Tax Preparation Services","url":"https://www.allegianttaxprep.com/tax-preparation-north-muskegon.html","description":"Federal, state, and applicable Michigan city tax preparation for individuals, families, self-employed taxpayers, and small businesses.","serviceType":"Individual and small-business tax preparation","provider":{"@type":"AccountingService","name":"Allegiant Tax Preparation","url":"https://www.allegianttaxprep.com/","telephone":"+1-616-541-5158","email":"allegianttaxprep@gmail.com","founder":{"@type":"Person","name":"Kyle Mura"}},"areaServed":["North Muskegon, Michigan","Muskegon, Michigan","Norton Shores, Michigan","Whitehall, Michigan","Montague, Michigan","Grand Haven, Michigan","West Michigan","United States"],"offers":{"@type":"Offer","price":"195","priceCurrency":"USD","description":"Tax preparation starts at $195. Final pricing depends on forms, states, city returns, business activity, and overall complexity."}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does tax preparation cost?","acceptedAnswer":{"@type":"Answer","text":"Tax preparation starts at $195. Final pricing depends on the forms, state and city filing requirements, business or rental activity, condition of the records, review needs, and overall complexity. Pricing is confirmed before work moves forward."}},{"@type":"Question","name":"Can Allegiant prepare my return remotely?","acceptedAnswer":{"@type":"Answer","text":"Yes. Allegiant is based in North Muskegon and serves local clients, but the intake, secure document upload, and signature process also support remote clients nationwide."}},{"@type":"Question","name":"Do you prepare Michigan city returns?","acceptedAnswer":{"@type":"Answer","text":"Yes, when an applicable Michigan city return is part of the agreed filing scope. City residency, work location, and local withholding details may require additional documentation."}},{"@type":"Question","name":"Can you help with self-employment or a side business?","acceptedAnswer":{"@type":"Answer","text":"Yes. Schedule C and 1099 income can be coordinated with the personal return. Complete records are important, and bookkeeping cleanup may be quoted separately when the available records are incomplete."}},{"@type":"Question","name":"Can Allegiant prepare unfiled prior-year returns?","acceptedAnswer":{"@type":"Answer","text":"Yes. Allegiant prepares unfiled prior-year federal, state, and applicable city returns. Use the Prior-Year Return Request form and list the years you believe are missing. Kyle will review the available records, confirm the scope and price, and explain the filing process. Notice review or amendment work is separate when needed."}},{"@type":"Question","name":"What should I provide from last year?","acceptedAnswer":{"@type":"Answer","text":"A complete prior-year federal, state, and applicable city return is helpful for comparison, carryovers, dependent and credit history, and consistency checks. Provide it when available."}},{"@type":"Question","name":"How long will my refund take?","acceptedAnswer":{"@type":"Answer","text":"Refund timing is controlled by the IRS, state, or city agency and can vary because of processing, verification, offsets, or other review. Allegiant can confirm filing acceptance but cannot promise a refund date."}}]}]</script>
-  <script type="module" src="/script.js?v=20261215-prefill"></script>
-  <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <script type="module" src="/script.js?v=20261218-services"></script>
   <link rel="stylesheet" crossorigin href="/assets/businessCheckup-2M5qLxSv.css">
   <link rel="stylesheet" href="/assets/servicePages.css">
+  <link rel="stylesheet" href="service-paths.css?v=20261218-services">
 </head>
 <body class="bookkeeping-body service-page service-page-tax">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -69,7 +69,7 @@
         <a href="payroll-services-muskegon.html">Payroll</a>
         <a href="tax-notice-help-michigan.html">Tax notices</a>
         <a class="nav-checkup-link" href="business-checkup.html" data-checkup-placement="tax_navigation" aria-label="Free small-business books and payroll checkup">Free checkup</a>
-        <a class="button button-small" href="https://form.jotform.com/262371277777065" target="_blank" rel="noopener">Request tax preparation</a>
+        <a class="button button-small" href="https://form.jotform.com/262371277777065" data-inquiry-service="tax_preparation" target="_blank" rel="noopener">Request tax preparation</a>
       </nav>
     </div>
   </header>
@@ -84,9 +84,10 @@
           <h1>Tax preparation in <em>North Muskegon</em></h1>
           <p class="hero-lead">Work directly with Kyle for federal, state, and applicable Michigan city tax preparation—plus a plain-English explanation of the result and what may matter next year.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="https://form.jotform.com/262371277777065" target="_blank" rel="noopener">Request tax preparation <span aria-hidden="true">→</span></a>
+            <a class="button button-primary" href="https://form.jotform.com/262371277777065" data-inquiry-service="tax_preparation" target="_blank" rel="noopener">Request tax preparation <span aria-hidden="true">→</span></a>
             <a class="button button-ghost" href="https://form.jotform.com/262813581514053" target="_blank" rel="noopener">Open the combined tax organizer</a>
           </div>
+          <div class="guide-jump"><a href="#filing-guide">2026 tax document checklist ↓</a><a href="#self-employed">Self-employed or paid by 1099?</a></div>
           <ul class="trust-list" aria-label="Service benefits">
             <li><span aria-hidden="true">✓</span> Work directly with Kyle</li><li><span aria-hidden="true">✓</span> Local and remote options</li><li><span aria-hidden="true">✓</span> Scope and price confirmed first</li>
           </ul>
@@ -107,6 +108,36 @@
         <p>Tax support for</p>
         <div class="industry-list">
           <span>Individuals and families</span><span>1099 workers</span><span>Sole proprietors</span><span>Rental owners</span><span>Small businesses</span><span>Multi-state clients</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="service-guide" id="filing-guide" aria-labelledby="filing-guide-title">
+      <div class="wrap guide-layout">
+        <div>
+          <p class="guide-kicker">2027 filing season</p>
+          <h2 id="filing-guide-title">What to gather for your 2026 return</h2>
+          <p>New to Allegiant? Start with a short description of your situation. Kyle will confirm the scope and price, then guide you through the organizer and secure upload process.</p>
+          <p>Already working with Kyle? Use <a href="client-forms.html">Client forms &amp; uploads</a> for the next step he requested. Keep tax documents and identity details out of regular email and texts.</p>
+          <div class="guide-related">
+            <a href="https://form.jotform.com/262371277777065" data-inquiry-service="tax_personal" target="_blank" rel="noopener">Start a personal return</a>
+            <a href="https://form.jotform.com/262371277777065" data-inquiry-service="tax_business" target="_blank" rel="noopener">Start a business or self-employed return</a>
+          </div>
+        </div>
+        <div class="guide-steps">
+          <details open>
+            <summary>Personal and family records</summary>
+            <p>Gather last year’s complete return if available, W-2s, 1099s, other income statements and estimated payment records. Note changes in your household, address or work locations. Include child care, education and other relevant records as applicable.</p>
+          </details>
+          <details id="self-employed" open>
+            <summary>Self-employed, contractors and 1099 work</summary>
+            <p>Gather your income and expense totals, 1099s, cash and app payment records, mileage log and major purchase receipts. Include payments without a 1099 and match forms to recorded income to avoid counting the same sale twice.</p>
+            <p>Bring <a href="payroll-services-muskegon.html">payroll summaries</a> if you have employees. If totals are missing, ask about a separate <a href="catch-up-bookkeeping-muskegon.html">bookkeeping cleanup quote</a>.</p>
+          </details>
+          <details>
+            <summary>Missing a form or an earlier return?</summary>
+            <p>Make a list of what’s missing. You can contact Kyle before every form arrives. For an older year, start with <a href="prior-year-tax-returns-muskegon.html">prior-year help</a>. If an agency contacted you, use <a href="tax-notice-help-michigan.html">notice review</a> and flag the response date.</p>
+          </details>
         </div>
       </div>
     </section>
@@ -173,7 +204,7 @@
           </article>
         </div>
         <div class="prior-year-actions">
-          <a class="button button-primary" href="https://form.jotform.com/262371277777065" target="_blank" rel="noopener">Request tax preparation <span aria-hidden="true">→</span></a>
+          <a class="button button-primary" href="https://form.jotform.com/262371277777065" data-inquiry-service="tax_preparation" target="_blank" rel="noopener">Request tax preparation <span aria-hidden="true">→</span></a>
           <a class="button button-ghost" href="tax-notice-help-michigan.html">Need help with a city tax notice?</a>
         </div>
         <p class="bookkeeping-pricing-note">Michigan city income tax rules and filing requirements vary by municipality. The applicable city return and documentation needs are confirmed from the specific facts of the taxpayer's situation.</p>
@@ -187,7 +218,7 @@
           <h2 id="prior-year-title">Prior-year &amp; unfiled tax returns</h2>
           <p>Missed one filing year—or several? Start by telling Kyle which years are unfiled and what records you have. Allegiant can prepare missing federal, state, and applicable city returns and explain what is needed for each year.</p>
           <div class="prior-year-actions">
-            <a class="button button-primary" href="https://form.jotform.com/262371277777065" target="_blank" rel="noopener">Request prior-year tax preparation <span aria-hidden="true">→</span></a>
+            <a class="button button-primary" href="https://form.jotform.com/262371277777065" data-inquiry-service="prior_year_tax" target="_blank" rel="noopener">Request prior-year tax preparation <span aria-hidden="true">→</span></a>
             <a class="button button-ghost" href="prior-year-tax-returns-muskegon.html">See the full prior-year service</a>
           </div>
         </div>
@@ -211,7 +242,7 @@
           <p class="eyebrow dark"><span></span> Understand the result</p>
           <h2 id="tax-outcomes-title">A completed return should come with an explanation—not just a signature request.</h2>
           <p>Allegiant reviews the numbers, explains the refund or balance, and points out changes that may deserve attention before the next filing season.</p>
-          <a class="button button-dark" href="https://form.jotform.com/262371277777065" target="_blank" rel="noopener">Tell Kyle about your return</a>
+          <a class="button button-dark" href="https://form.jotform.com/262371277777065" data-inquiry-service="tax_preparation" target="_blank" rel="noopener">Tell Kyle about your return</a>
         </div>
         <div class="bookkeeping-outcome-list">
           <article>
@@ -248,7 +279,7 @@
             </div>
             <p>Preparation may include, based on scope:</p>
             <ul class="bookkeeping-plan-list"><li>Federal individual or agreed business return</li><li>State and applicable Michigan city returns</li><li>Self-employed and 1099 reporting</li><li>Plain-English results and next-step guidance</li></ul>
-            <a class="button button-primary" href="https://form.jotform.com/262371277777065" target="_blank" rel="noopener">Request tax preparation <span aria-hidden="true">→</span></a>
+            <a class="button button-primary" href="https://form.jotform.com/262371277777065" data-inquiry-service="tax_preparation" target="_blank" rel="noopener">Request tax preparation <span aria-hidden="true">→</span></a>
           </article>
           <article class="bookkeeping-plan-card bookkeeping-plan-card-bundle">
             <div>
@@ -258,7 +289,7 @@
             </div>
             <p class="bookkeeping-plan-price"><span>Service</span><strong>Quoted</strong><small>by scope</small></p>
             <ul class="bookkeeping-plan-list"><li>Prior-return and amendment review</li><li>Estimated-payment review</li><li>Year-round tax-planning questions</li></ul>
-            <a class="button button-ghost" href="https://form.jotform.com/262371277777065" target="_blank" rel="noopener">Request a tax review <span aria-hidden="true">→</span></a>
+            <a class="button button-ghost" href="https://form.jotform.com/262371277777065" data-inquiry-service="tax_review" target="_blank" rel="noopener">Request a tax review <span aria-hidden="true">→</span></a>
           </article>
         </div>
         <p class="bookkeeping-pricing-note">Tax preparation starts at $195. Final pricing depends on the number and type of forms, state and city filing requirements, business or rental activity, record condition, review needs, and overall complexity. Pricing is confirmed before preparation moves forward.</p>
@@ -290,7 +321,7 @@
           <blockquote>“He’s so organized and knowledgeable and very caring about doing the best for his clients!”</blockquote>
           <p class="bookkeeping-review-source">— Laura O., public Facebook recommendation. Individual experiences vary.</p>
           <div class="bookkeeping-owner-actions">
-            <a class="button button-primary" href="https://form.jotform.com/262371277777065" target="_blank" rel="noopener">Request tax preparation</a>
+            <a class="button button-primary" href="https://form.jotform.com/262371277777065" data-inquiry-service="tax_preparation" target="_blank" rel="noopener">Request tax preparation</a>
             <a class="text-link" href="https://www.facebook.com/AllegiantTaxPreparation/reviews" target="_blank" rel="noopener">Read client reviews <span aria-hidden="true">↗</span></a>
           </div>
         </div>
@@ -339,7 +370,7 @@
           <p>Use Start Here to describe your tax situation. Kyle will identify the correct intake, records, and likely scope before preparation begins.</p>
         </div>
         <div class="cta-actions">
-          <a class="button button-primary" href="https://form.jotform.com/262371277777065" target="_blank" rel="noopener">Request tax preparation <span aria-hidden="true">→</span></a>
+          <a class="button button-primary" href="https://form.jotform.com/262371277777065" data-inquiry-service="tax_preparation" target="_blank" rel="noopener">Request tax preparation <span aria-hidden="true">→</span></a>
           <a href="mailto:allegianttaxprep@gmail.com">allegianttaxprep@gmail.com</a>
           <a href="sms:+16165415158">Text&nbsp;(616)&nbsp;541&#8209;5158</a>
           <span class="availability-note">Phone calls are available by appointment, generally after 3:30 PM on weekdays.</span>
@@ -370,7 +401,7 @@
         <h3>Connect</h3>
         <a href="sms:+16165415158">Text Kyle</a>
         <a href="mailto:allegianttaxprep@gmail.com">Email Allegiant</a>
-        <a href="https://form.jotform.com/262371277777065" target="_blank" rel="noopener">Request tax preparation</a>
+        <a href="https://form.jotform.com/262371277777065" data-inquiry-service="tax_preparation" target="_blank" rel="noopener">Request tax preparation</a>
         <a href="https://www.facebook.com/AllegiantTaxPreparation/" target="_blank" rel="noopener">Facebook</a>
         <a href="https://www.facebook.com/AllegiantTaxPreparation/reviews" target="_blank" rel="noopener">Read client reviews</a>
         <a href="https://g.page/r/CUECHvjMX15FEBM/review" target="_blank" rel="noopener" data-review-placement="tax_footer">Leave a Google review</a>

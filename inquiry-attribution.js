@@ -52,15 +52,32 @@ export function inquiryLinkKey(link) {
   return link.origin + link.pathname === inquiryFormUrl ? inquiryFormUrl : link.href;
 }
 
-export function prefillInquiryCampaignLinks() {
-  const campaign = campaignForTab();
-  if (!campaign) return;
+// Values match the service dropdown in Start Here. Mixed requests stay open.
+const inquiryOptions = new Map([
+  ['bookkeeping', 'Bookkeeping'],
+  ['payroll', 'Payroll'],
+  ['bookkeeping_payroll', 'Bookkeeping plus payroll'],
+  ['tax_personal', 'Personal tax return'],
+  ['tax_business', 'Business or self-employed tax return'],
+  ['tax_catch_up_review', 'Prior-year or catch-up filing'],
+  ['prior_year_tax', 'Prior-year or catch-up filing'],
+  ['amended_return', 'Amended return review'],
+  ['notice_review', 'IRS, Michigan, or city notice help'],
+  ['tax_planning', 'Tax planning or estimated-payment review'],
+  ['city_tax', 'Michigan city income tax question'],
+  ['sales_tax', 'Michigan sales tax filing or account review']
+]);
 
-  for (const link of document.querySelectorAll(`a[href^="${inquiryFormUrl}"]`)) {
+export function prefillInquiryCampaignLinks(root = document) {
+  const campaign = campaignForTab();
+
+  for (const link of root.querySelectorAll(`a[href^="${inquiryFormUrl}"]`)) {
     if (inquiryLinkKey(link) !== inquiryFormUrl) continue;
 
     const destination = new URL(link.href);
-    for (const [parameter, value] of campaign) {
+    const option = inquiryOptions.get(link.dataset.inquiryService);
+    if (option) destination.searchParams.set('q10_dropdown8', option);
+    for (const [parameter, value] of campaign || []) {
       destination.searchParams.set(campaignFields[parameter], value);
     }
     link.href = destination.href;
